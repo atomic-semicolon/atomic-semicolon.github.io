@@ -1,5 +1,5 @@
 /* ==========================================================================
-   atomic; — Aman Bhuyan
+   atomic; | Aman Bhuyan
    Warm Editorial × Engineering Notebook Design System
    Dual Themes: Matte Charcoal Slate (dark, default) & Archival Paper (light)
    ========================================================================== */
@@ -11,7 +11,7 @@
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   --font-hand: 'Caveat', 'Segoe Print', cursive;
 
-  /* Slate (Dark) — Default */
+  /* Slate (Dark, Default) */
   --bg-page: #141210;
   --bg-band: #181512;
   --bg-card: #1D1916;
@@ -1271,6 +1271,7 @@ button, input {
 }
 
 .route-dot--accent { background: var(--accent); }
+.route-dot--pen { background: var(--pen); }
 .route-dot--amber { background: var(--amber); }
 .route-dot--sage { background: var(--sage); }
 
@@ -1414,11 +1415,12 @@ button, input {
 }
 
 .editorial-list li::before {
-  content: '—';
+  content: '›';
   position: absolute;
   left: 0;
   color: var(--accent);
   font-family: var(--font-mono);
+  font-weight: 600;
 }
 
 /* WEHI Horizontal Progression Ladder */
@@ -2059,6 +2061,68 @@ button, input {
   font-size: 0.92rem;
 }
 
+/* Earlier Schooling Strip (Kolkata) */
+.schooling-strip {
+  background: var(--bg-band);
+  border: 1px dashed var(--rule-strong);
+  border-radius: var(--radius-md);
+  padding: 1.4rem 1.6rem;
+  margin-bottom: 1.75rem;
+}
+
+.schooling-strip__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.schooling-note {
+  font-size: 1.12rem;
+  transform: rotate(-1deg);
+}
+
+.schooling-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.school-card {
+  background: var(--bg-card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  padding: 1.1rem 1.2rem;
+  transition: border-color var(--tr-fast);
+}
+
+.school-card:hover {
+  border-color: var(--accent-line);
+}
+
+.school-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.75rem;
+  margin-bottom: 0.4rem;
+}
+
+.school-card__name {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.school-card p {
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
 .offclock-panel {
   background: var(--bg-card);
   border: 1px solid var(--rule-strong);
@@ -2430,7 +2494,8 @@ button, input {
   .about__grid,
   .diagram-layout,
   .postcard,
-  .edu-grid {
+  .edu-grid,
+  .schooling-grid {
     grid-template-columns: 1fr;
   }
 

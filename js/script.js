@@ -1,5 +1,5 @@
 /* ==========================================================================
-   atomic; — Aman Bhuyan
+   atomic; | Aman Bhuyan
    Interactive Engineering Notebook Logic
    Zero dependencies · Pure Vanilla JS
    ========================================================================== */
@@ -231,32 +231,32 @@
         const responses = {
             help: [
                 'Notebook commands:',
-                '  about       — short intro',
-                '  journey     — Assam → Melbourne → Singapore',
-                '  langs       — 4 spoken languages',
-                '  skills      — core stack summary',
-                '  experience  — Mercor & WEHI highlights',
-                '  profilarr   — nightly YAML automation notes',
-                '  events      — TEDxNTU, PAX AUS, TGX, Oz Comic-Con',
-                '  note        — pull a random margin note',
-                '  theme       — flip between Slate & Paper',
-                '  notes       — toggle handwritten margin notes',
-                '  contact     — email, phone & links',
-                '  clear       — tidy the sheet'
+                '  about       : short intro',
+                '  journey     : Assam → Kolkata → Melbourne → Singapore',
+                '  langs       : 4 spoken languages',
+                '  skills      : core stack summary',
+                '  experience  : Mercor & WEHI highlights',
+                '  profilarr   : nightly YAML automation notes',
+                '  events      : TEDxNTU, PAX AUS, TGX, Oz Comic-Con',
+                '  note        : pull a random margin note',
+                '  theme       : flip between Slate & Paper',
+                '  notes       : toggle handwritten margin notes',
+                '  contact     : email, phone & links',
+                '  clear       : tidy the sheet'
             ].join('\n'),
-            about: 'Aman Bhuyan (he/him) — Software Engineer with 5 yrs enterprise experience. Former WEHI dev (Melbourne), AI Code Reasoning Auditor (Mercor), now M.Comp Applied AI at NTU Singapore.',
-            journey: 'Assam (roots) → Melbourne (2018–2025, UniMelb Hons & WEHI) → Singapore (2026–present, NTU Applied AI).',
+            about: 'Aman Bhuyan (he/him): Software Engineer with 5 yrs enterprise experience. Former WEHI dev (Melbourne), AI Code Reasoning Auditor (Mercor), now M.Comp Applied AI at NTU Singapore.',
+            journey: 'Assam (roots) → Kolkata, West Bengal (2005–2017: Akshar School Vice-Captain & Birla High School top computing score) → Melbourne (2018–2025: UniMelb Hons & WEHI) → Singapore (2026–present: NTU Applied AI).',
             langs: 'English (Native) · Assamese / অসমীয়া (Native) · Hindi / हिन्दी (Advanced) · Korean / 한국어 (Conversational)',
             skills: 'Languages: Python, C#, Go, JavaScript, SQL\nFrameworks: .NET (Blazor, Razor Pages, EF Core), React, HTMX, AlpineJS\nCloud/AI: Azure, Docker, GitHub Actions, Copilot, JetBrains AI\nData: SQL Server, PostgreSQL, Power BI / DAX, SQLite',
-            experience: '• Mercor (Feb–May 2026): AI Code Reasoning Auditor — 80% first-pass acceptance\n• WEHI (Feb 2021–Sep 2025): Grad → Developer → Software Engineer\n  - 12+ hrs/week saved retiring paper workflows (.NET/EF Core)\n  - 10% Azure spend reduced via containerized self-hosting',
+            experience: '• Mercor (Feb–May 2026): AI Code Reasoning Auditor (80% first-pass acceptance)\n• WEHI (Feb 2021–Sep 2025): Grad → Developer → Software Engineer\n  - 12+ hrs/week saved retiring paper workflows (.NET/EF Core)\n  - 10% Azure spend reduced via containerized self-hosting',
             profilarr: 'Personal 2025 project: nightly GitHub Actions + Python sync merging disparate open-source YAML quality profiles with RegEx conflict resolution.',
             events: 'Event Operations & Support (2022–2026):\nTEDxNTU · PAX AUS · TGX · Oz Comic-Con\n(Live floor incident response & crowd flow for thousands of attendees.)',
             contact: 'Email: amanbhuyan20@gmail.com\nPhone: +65 8998 8314\nGitHub: github.com/atomic-semicolon\nLinkedIn: linkedin.com/in/aman-bhuyan',
             hello: 'Nomoskar / Hey there! Glad you stopped by. Try "journey" or click down to § 03 for the interactive decision trees.',
-            hi: 'Hey! Pull up a chair — type "help" to see what this little notebook knows.',
+            hi: 'Hey! Pull up a chair. Type "help" to see what this little notebook knows.',
             coffee: 'Brewing pour-over... ☕ Always happy to trade coffee spots in Singapore or Melbourne.',
             whoami: 'A curious human reading Aman\'s engineering notebook. Welcome.',
-            'sudo hire': 'Permission granted (with enthusiasm).\nDrop a note to amanbhuyan20@gmail.com — credit-bearing internships & SWE/AI roles welcome!',
+            'sudo hire': 'Permission granted (with enthusiasm).\nDrop a note to amanbhuyan20@gmail.com; credit-bearing internships & SWE/AI roles welcome!',
             'atomic-semicolon': 'Because every good statement knows when to stop; cleanly.'
         };
 
@@ -361,21 +361,21 @@
             title: 'Python Sync & RegEx Parser',
             text: 'The Python engine compares incoming YAML definitions against the local unified metadata schema. Any naming clash, duplicate regex rule, or changed field triggers the conflict-resolution branch.',
             code: `# Illustrative conflict check\nfor rule in incoming_rules:\n    if has_collision(rule.pattern, local_index):\n        route_to_regex_resolver(rule)\n    else:\n        stage_direct_merge(rule)`,
-            note: '“keeping the diff step deterministic makes nightly runs boring — which is exactly what you want.”'
+            note: '“keeping the diff step deterministic makes nightly runs boring, which is exactly what you want.”'
         },
         cleanBranch: {
             step: 'NODE 03A · DIRECT PATH',
             title: 'No Conflict → Direct Merge',
             text: 'When upstream definitions already match the expected metadata schema with no colliding patterns, changes merge straight through without extra rewriting.',
             code: `# Clean upstream update\nstatus: clean_merge\nconflicts: 0\naction: append_normalized_profile`,
-            note: '“most nights take this quiet path — zero surprises, clean git history.”'
+            note: '“most nights take this quiet path: zero surprises, clean git history.”'
         },
         regexBranch: {
             step: 'NODE 03B · CONFLICT BRANCH',
             title: 'Conflict → RegEx Resolver',
             text: 'When two upstream repos define overlapping tags or change naming conventions, RegEx-based resolution rules normalize patterns and reconcile duplicates before output is written.',
             code: `# Illustrative RegEx normalization\npattern = re.sub(r"\\b(REPACK|PROPER)\\b",\n                 canonical_token,\n                 incoming_pattern,\n                 flags=re.IGNORECASE)`,
-            note: '“this branch is the whole point of the project — protecting the schema from upstream drift.”'
+            note: '“this branch is the whole point of the project: protecting the schema from upstream drift.”'
         },
         deploy: {
             step: 'NODE 04 · OUTPUT',
@@ -484,7 +484,7 @@
             meta: 'STATE · LEGACY PROCESS',
             tag: 'Before',
             title: 'Paper created invisible friction',
-            text: 'In a medical research manufacturing environment, traceability is non-negotiable. Legacy paper forms meant data lived in filing trays first and software second — forcing double entry and slow manual audits every week.',
+            text: 'In a medical research manufacturing environment, traceability is non-negotiable. Legacy paper forms meant data lived in filing trays first and software second, forcing double entry and slow manual audits every week.',
             points: [
                 ['Bottleneck', 'Manual transcription and cross-checking physical sheets'],
                 ['Risk', 'Harder to trace inventory changes reliably at speed'],
@@ -522,7 +522,7 @@
             meta: 'TRADE-OFF · ARCHITECTURE',
             tag: 'Decision',
             title: 'Why Razor Pages beat a heavy SPA here',
-            text: 'An internal inventory and manufacturing system is form- and data-integrity-heavy. Choosing .NET Razor Pages with EF Core let one tight codebase handle UI, validation, and database logic — easy to ship, easy for junior engineers to onboard onto.',
+            text: 'An internal inventory and manufacturing system is form- and data-integrity-heavy. Choosing .NET Razor Pages with EF Core let one tight codebase handle UI, validation, and database logic. It was easy to ship and easy for junior engineers to onboard onto.',
             points: [
                 ['Speed to value', 'Single project structure instead of decoupled frontend/backend boilerplate'],
                 ['Onboarding', 'Aligned with WEHI’s .NET ecosystem and code review guidelines'],
@@ -604,7 +604,7 @@
             meta: 'OPTION B · CHOSEN PATH',
             tag: 'Selected',
             title: 'Containerize with Docker & Self-Host',
-            text: 'Packaging legacy applications in Docker gave us reproducible environments and freed us to move suitable workloads onto self-hosted infrastructure — cutting recurring Azure overhead directly.',
+            text: 'Packaging legacy applications in Docker gave us reproducible environments and freed us to move suitable workloads onto self-hosted infrastructure, cutting recurring Azure overhead directly.',
             points: [
                 ['Pro', 'Consistent runtime across dev, staging, and host'],
                 ['Pro', 'Significant reduction in recurring managed Azure costs'],
@@ -628,13 +628,13 @@
             meta: 'MEASURED OUTCOME',
             tag: 'Result',
             title: '10% Azure Overhead Reduced',
-            text: 'The migration delivered a concrete 10% reduction in Azure cloud overhead — supporting the institute’s deficit-recovery initiative while modernizing legacy deployments.',
+            text: 'The migration delivered a concrete 10% reduction in Azure cloud overhead, supporting the institute’s deficit-recovery initiative while modernizing legacy deployments.',
             points: [
                 ['Impact', '10% reduction in Azure cloud spend'],
                 ['Bonus', 'Modernized legacy apps into reproducible containers'],
                 ['Scope', 'Full end-to-end engineering ownership at WEHI']
             ],
-            note: '“quietly proud of this one — real budget saved for a medical research institute.”'
+            note: '“quietly proud of this one: real budget saved for a medical research institute.”'
         }
     };
 
