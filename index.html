@@ -3,525 +3,1005 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aman Bhuyan | Software Engineer & AI Specialist</title>
-    <meta name="description" content="Aman Bhuyan - Software Engineer with 5 years of enterprise experience & NTU Applied AI Postgraduate. Building robust systems, automated workflows, and reliable infrastructure.">
+    <title>Aman Bhuyan — Software Engineer &amp; Applied AI Notebook</title>
+    <meta name="description" content="Aman Bhuyan (atomic-semicolon) — Software Engineer with 5 years of enterprise experience, AI code reasoning auditor, and M.Comp (Applied AI) candidate at NTU Singapore.">
     <meta name="author" content="Aman Bhuyan">
-    <meta property="og:title" content="Aman Bhuyan — Software Engineer & AI Specialist">
-    <meta property="og:description" content="5 years of enterprise experience in full-stack engineering, automation, and cloud optimization. M.Comp Applied AI at NTU Singapore.">
+    <meta property="og:title" content="Aman Bhuyan — atomic; Software Engineer &amp; Applied AI">
+    <meta property="og:description" content="An interactive engineering notebook: 5 years of enterprise software, LLM code reasoning audits, cloud migrations, and live-event ops across Melbourne &amp; Singapore.">
     <meta property="og:type" content="website">
 
-    <!-- Favicon -->
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+    <!-- Favicon: signature semicolon mark -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141210'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='44' font-weight='700' fill='%23E07A5F'%3E%3B%3C/text%3E%3C/svg%3E">
 
-    <!-- Google Fonts -->
+    <!-- Google Fonts: Fraunces (editorial serif), DM Sans (warm body), JetBrains Mono (code/index), Caveat (margin notes) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-    <!-- Background Canvas and Grid -->
-    <canvas id="bgCanvas"></canvas>
-    <div class="bg-grid-overlay"></div>
-    <div class="scroll-progress-bar" id="scrollBar"></div>
-    <div class="cursor-follower" id="cursorFollower"></div>
+    <!-- Subtle tactile paper grain & dot-grid background -->
+    <svg class="grain-filter" aria-hidden="true" width="0" height="0">
+        <filter id="paperGrain">
+            <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" />
+            <feColorMatrix type="saturate" values="0" />
+        </filter>
+    </svg>
+    <div class="paper-grain" aria-hidden="true"></div>
+    <div class="dot-grid-bg" aria-hidden="true"></div>
+    <div class="scroll-progress-bar" id="scrollBar" aria-hidden="true"></div>
+
+    <!-- Skip link for keyboard accessibility -->
+    <a href="#main" class="skip-link">Skip to content</a>
 
     <!-- Toast Notification -->
-    <div class="toast" id="toast">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-        <span id="toastMessage">Copied to clipboard!</span>
+    <div class="toast" id="toast" role="status" aria-live="polite">
+        <span class="toast__mark" aria-hidden="true">✓</span>
+        <span id="toastMessage">Copied to clipboard.</span>
     </div>
 
     <!-- ================= NAVBAR ================= -->
     <header class="navbar" id="navbar">
         <div class="container navbar__container">
-            <a href="#hero" class="navbar__logo">
-                <span class="navbar__logo-bracket">&lt;</span>aman.bhuyan<span class="navbar__logo-bracket"> /&gt;</span>
+            <a href="#hero" class="navbar__logo" aria-label="Aman Bhuyan Home">
+                <span class="navbar__wordmark">atomic<span class="navbar__semi">;</span></span>
+                <span class="navbar__sub">aman bhuyan</span>
             </a>
 
-            <ul class="navbar__links">
-                <li><a href="#about" class="navbar__link">About</a></li>
-                <li><a href="#experience" class="navbar__link">Experience</a></li>
-                <li><a href="#work" class="navbar__link">Work</a></li>
-                <li><a href="#skills" class="navbar__link">Skills</a></li>
-                <li><a href="#education" class="navbar__link">Education</a></li>
-                <li><a href="#contact" class="navbar__link">Contact</a></li>
-            </ul>
+            <nav aria-label="Primary navigation">
+                <ul class="navbar__links">
+                    <li><a href="#about" class="navbar__link">About</a></li>
+                    <li><a href="#experience" class="navbar__link">Experience</a></li>
+                    <li><a href="#cases" class="navbar__link">Case Studies</a></li>
+                    <li><a href="#skills" class="navbar__link">Toolbox</a></li>
+                    <li><a href="#community" class="navbar__link">Life &amp; Edu</a></li>
+                    <li><a href="#contact" class="navbar__link">Contact</a></li>
+                </ul>
+            </nav>
 
             <div class="navbar__actions">
-                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-                    <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                <button class="notes-toggle" id="notesToggle" type="button" aria-pressed="true" title="Toggle handwritten margin notes">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                    <span class="notes-toggle__label">Notes</span>
                 </button>
-                <a href="Aman Bhuyan Resume.pdf" download class="btn btn--glass btn--sm">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                    Resume
+
+                <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch between Slate dark theme and Paper light theme">
+                    <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="5"></line><line x1="12" y1="19" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="7.05" y2="7.05"></line><line x1="16.95" y1="16.95" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="5" y2="12"></line><line x1="19" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="19.07" x2="7.05" y2="16.95"></line><line x1="16.95" y1="7.05" x2="19.07" y2="4.93"></line></svg>
+                    </span>
+                    <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                    </span>
+                    <span class="theme-toggle__label" id="themeLabel">Paper</span>
+                </button>
+
+                <a href="Aman Bhuyan Resume.pdf" download class="btn btn--outline btn--sm navbar__resume">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    <span>Resume</span>
                 </a>
-                <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+
+                <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="15" y2="17"></line></svg>
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- Mobile Navigation Overlay -->
-    <div class="mobile-menu" id="mobileMenu">
-        <a href="#about" class="mobile-menu__link">About</a>
-        <a href="#experience" class="mobile-menu__link">Experience</a>
-        <a href="#work" class="mobile-menu__link">Work</a>
-        <a href="#skills" class="mobile-menu__link">Skills</a>
-        <a href="#education" class="mobile-menu__link">Education</a>
-        <a href="#contact" class="mobile-menu__link">Contact</a>
-        <a href="Aman Bhuyan Resume.pdf" download class="btn btn--primary" style="margin-top: auto;">Download Resume PDF</a>
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <div class="mobile-menu__meta">NOTEBOOK INDEX</div>
+        <a href="#about" class="mobile-menu__link"><span>01</span> About</a>
+        <a href="#experience" class="mobile-menu__link"><span>02</span> Experience</a>
+        <a href="#cases" class="mobile-menu__link"><span>03</span> Case Studies</a>
+        <a href="#skills" class="mobile-menu__link"><span>04</span> Toolbox</a>
+        <a href="#community" class="mobile-menu__link"><span>05</span> Life &amp; Education</a>
+        <a href="#contact" class="mobile-menu__link"><span>06</span> Contact</a>
+        <div class="mobile-menu__footer">
+            <button class="btn btn--outline" id="mobileNotesToggle" type="button">Toggle margin notes</button>
+            <a href="Aman Bhuyan Resume.pdf" download class="btn btn--primary">Download Resume PDF</a>
+        </div>
     </div>
 
-    <!-- ================= HERO SECTION ================= -->
-    <section class="hero" id="hero">
-        <div class="container">
-            <div class="hero__grid">
-                <!-- Left Column: Copy & CTAs -->
-                <div>
-                    <div class="hero__badges">
-                        <span class="badge badge--emerald">
-                            <span class="pulse-dot"></span> Open to Credit-Bearing Internships
+    <main id="main">
+        <!-- ================= HERO SECTION ================= -->
+        <section class="hero" id="hero">
+            <div class="container">
+                <!-- Editorial Masthead Metadata Bar -->
+                <div class="masthead-bar reveal">
+                    <div class="masthead-bar__left">
+                        <span class="status-pill">
+                            <span class="pulse-dot" aria-hidden="true"></span>
+                            Open to credit-bearing internships
                         </span>
-                        <span class="badge">📍 Singapore</span>
-                        <span class="badge">🎓 NTU Applied AI</span>
+                        <span class="masthead-sep" aria-hidden="true">/</span>
+                        <span class="mono-meta">he/him</span>
                     </div>
-
-                    <h1 class="hero__title">
-                        Hi, I'm <span class="text-gradient">Aman Bhuyan</span>
-                    </h1>
-
-                    <div class="hero__subtitle">
-                        <span>I build</span>
-                        <span class="typewriter-text" id="typewriter"></span>
-                    </div>
-
-                    <p class="hero__bio">
-                        Software Engineer with <strong>5 years of enterprise experience</strong> crafting scalable, high-integrity software and robust automated workflows. Currently pursuing my <strong>Master of Computing in Applied AI at NTU Singapore</strong>.
-                    </p>
-
-                    <div class="hero__cta">
-                        <a href="#experience" class="btn btn--primary">
-                            Explore Experience
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                        </a>
-                        <a href="#contact" class="btn btn--glass">Get In Touch</a>
-                    </div>
-
-                    <div class="hero__socials">
-                        <a href="https://github.com/atomic-semicolon" target="_blank" rel="noopener" class="social-link" aria-label="GitHub">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                        </a>
-                        <a href="https://linkedin.com/in/aman-bhuyan" target="_blank" rel="noopener" class="social-link" aria-label="LinkedIn">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-                        </a>
-                        <a href="mailto:amanbhuyan20@gmail.com" class="social-link" aria-label="Email">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                        </a>
-                        <a href="tel:+6589988314" class="social-link" aria-label="Phone">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                        </a>
+                    <div class="masthead-bar__right">
+                        <span class="mono-meta">Singapore · 1.3521° N</span>
+                        <span class="masthead-sep" aria-hidden="true">·</span>
+                        <span class="mono-meta live-clock" id="sgClock" aria-label="Current Singapore time">--:-- SGT</span>
                     </div>
                 </div>
 
-                <!-- Right Column: Interactive CLI Terminal Widget -->
-                <div class="terminal">
-                    <div class="terminal__header">
-                        <div class="terminal__dots">
-                            <span class="terminal__dot terminal__dot--red"></span>
-                            <span class="terminal__dot terminal__dot--yellow"></span>
-                            <span class="terminal__dot terminal__dot--green"></span>
+                <div class="hero__grid">
+                    <!-- Left Column: Editorial Cover Typography -->
+                    <div class="hero__content">
+                        <div class="hero__kicker">
+                            <span class="hero__issue">Field Notebook · Vol. 2026</span>
+                            <span class="margin-note hero__note-inline" data-note>
+                                <svg class="hand-arrow hand-arrow--left" viewBox="0 0 48 24" fill="none" aria-hidden="true"><path d="M44 6 C30 2, 16 10, 4 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M10 11 L3.5 17.5 L12.5 19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                yes, the handle is a semicolon
+                            </span>
                         </div>
-                        <span class="terminal__title">aman@singapore ~ bash</span>
-                        <span>v2.6</span>
-                    </div>
 
-                    <div class="terminal__body" id="terminalOutput">
-                        <div class="terminal__line">
-                            <span class="terminal__prompt">aman@dev:~$</span>
-                            <span class="terminal__command">welcome --interactive</span>
+                        <h1 class="hero__title">
+                            Aman<br>
+                            Bhuyan<span class="hero__semi" aria-hidden="true">;</span>
+                        </h1>
+
+                        <p class="hero__lead">
+                            Software engineer &amp; Applied AI graduate student turning messy workflows into
+                            <span class="hand-underline-wrap">
+                                <em>quiet, reliable systems</em>
+                                <svg class="hand-underline" viewBox="0 0 280 14" preserveAspectRatio="none" aria-hidden="true">
+                                    <path d="M2 9 C48 4, 102 12, 152 7 C202 2, 240 11, 278 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+                                </svg>
+                            </span>
+                            — and catching the subtle things AI gets wrong.
+                        </p>
+
+                        <p class="hero__bio">
+                            <strong>5 years of enterprise software engineering</strong> across medical research at WEHI in Melbourne, LLM code reasoning audits at Mercor, and now a <strong>Master of Computing in Applied AI at NTU Singapore</strong>.
+                        </p>
+
+                        <div class="hero__cta">
+                            <a href="#cases" class="btn btn--primary">
+                                Explore interactive case studies
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                            </a>
+                            <a href="#contact" class="btn btn--outline">Write to me</a>
                         </div>
-                        <div class="terminal__output">
-Welcome to Aman's Portfolio Terminal.
-Type 'help' to see available commands, or click quick options below.
+
+                        <div class="hero__socials">
+                            <a href="https://github.com/atomic-semicolon" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub profile">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                                <span>github</span>
+                            </a>
+                            <a href="https://linkedin.com/in/aman-bhuyan" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn profile">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                                <span>linkedin</span>
+                            </a>
+                            <a href="mailto:amanbhuyan20@gmail.com" class="social-link" aria-label="Email Aman">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                                <span>email</span>
+                            </a>
+                            <a href="tel:+6589988314" class="social-link" aria-label="Call Aman">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                                <span>+65 8998 8314</span>
+                            </a>
                         </div>
                     </div>
 
-                    <div class="terminal__quick-cmds">
-                        <span class="cmd-chip" onclick="executeCmd('about')">$ about</span>
-                        <span class="cmd-chip" onclick="executeCmd('skills')">$ skills</span>
-                        <span class="cmd-chip" onclick="executeCmd('experience')">$ experience</span>
-                        <span class="cmd-chip" onclick="executeCmd('contact')">$ contact</span>
-                        <span class="cmd-chip" onclick="executeCmd('clear')">$ clear</span>
-                    </div>
-
-                    <div style="padding: 0.75rem 1rem; border-top: 1px solid var(--border-color);">
-                        <form id="terminalForm" class="terminal__input-line" onsubmit="handleTerminalSubmit(event)">
-                            <span class="terminal__prompt">aman@dev:~$</span>
-                            <input type="text" id="terminalInput" class="terminal__input" placeholder="Type a command (e.g. help)..." autocomplete="off">
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ================= IMPACT METRICS ================= -->
-    <section class="container">
-        <div class="metrics-grid">
-            <div class="glass-card metric-card reveal">
-                <div class="metric-card__number"><span class="counter" data-target="5">0</span><span class="metric-card__suffix">+</span></div>
-                <div class="metric-card__label">Years Software Engineering</div>
-            </div>
-            <div class="glass-card metric-card reveal" style="transition-delay: 0.1s;">
-                <div class="metric-card__number"><span class="counter" data-target="80">0</span><span class="metric-card__suffix">%</span></div>
-                <div class="metric-card__label">First-Pass AI Audit Acceptance</div>
-            </div>
-            <div class="glass-card metric-card reveal" style="transition-delay: 0.2s;">
-                <div class="metric-card__number"><span class="counter" data-target="12">0</span><span class="metric-card__suffix">+</span></div>
-                <div class="metric-card__label">Weekly Labor Hours Saved</div>
-            </div>
-            <div class="glass-card metric-card reveal" style="transition-delay: 0.3s;">
-                <div class="metric-card__number"><span class="counter" data-target="10">0</span><span class="metric-card__suffix">%</span></div>
-                <div class="metric-card__label">Azure Overhead Reduced</div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ================= ABOUT ================= -->
-    <section class="section" id="about">
-        <div class="container">
-            <div class="section__head reveal">
-                <span class="section__number">01.</span>
-                <h2 class="section__title">About Me</h2>
-                <div class="section__line"></div>
-            </div>
-
-            <div class="about__grid">
-                <div class="about__text reveal">
-                    <p>
-                        I am a highly analytical, results-driven <strong>Software Engineer with 5 years of experience</strong> delivering robust software solutions, automated pipelines, and cloud infrastructure.
-                    </p>
-                    <p>
-                        Having transitioned from graduate roles to core engineering ownership at top institutes like the <strong>Walter and Eliza Hall Institute (WEHI)</strong>, I specialize in optimizing system performance, streamlining developer workflows, and cutting operational costs.
-                    </p>
-                    <p>
-                        Currently advancing my domain depth via a <strong>Master of Computing in Applied Artificial Intelligence at NTU Singapore</strong>, I bring a unique dual strength in core full-stack software architecture (.NET, Python, Go, Cloud) and cutting-edge LLM code evaluation.
-                    </p>
-                </div>
-
-                <!-- Recruiter Elevator Pitch Card -->
-                <div class="pitch-card reveal" style="transition-delay: 0.2s;">
-                    <div class="pitch-card__title">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-                        Why Hire Aman?
-                    </div>
-                    <ul class="pitch-list">
-                        <li class="pitch-item">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                            <span><strong>Proven Enterprise Growth:</strong> 4.5+ years at Australia's leading medical research institute, promoted from Grad to SE.</span>
-                        </li>
-                        <li class="pitch-item">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                            <span><strong>AI Training & Reasoning:</strong> Experienced auditor evaluating LLM code logic in C#, Go, and Python at Mercor.</span>
-                        </li>
-                        <li class="pitch-item">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                            <span><strong>Cloud Cost Efficiency:</strong> Cut Azure overhead by 10% via containerized self-hosted migrations.</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ================= EXPERIENCE ================= -->
-    <section class="section" id="experience">
-        <div class="container">
-            <div class="section__head reveal">
-                <span class="section__number">02.</span>
-                <h2 class="section__title">Work Experience</h2>
-                <div class="section__line"></div>
-            </div>
-
-            <div class="timeline">
-                <!-- Mercor -->
-                <div class="timeline__item reveal">
-                    <div class="timeline__dot"></div>
-                    <div class="glass-card timeline__card">
-                        <div class="timeline__header">
-                            <div>
-                                <h3 class="timeline__role">AI Code Reasoning Auditor</h3>
-                                <div class="timeline__company">
-                                    MERCOR <span>· US Remote (Contract)</span>
+                    <!-- Right Column: Taped Field-Note REPL Card -->
+                    <div class="hero__card-wrap">
+                        <div class="masking-tape" aria-hidden="true"></div>
+                        <div class="field-card terminal" role="region" aria-label="Interactive notebook terminal">
+                            <div class="terminal__header">
+                                <div class="terminal__title-wrap">
+                                    <span class="terminal__dot" aria-hidden="true"></span>
+                                    <span class="terminal__title">field-note://atomic-semicolon</span>
                                 </div>
+                                <span class="terminal__badge">interactive</span>
                             </div>
-                            <span class="timeline__date">Feb 2026 – May 2026</span>
+
+                            <div class="terminal__body" id="terminalOutput" aria-live="polite">
+                                <div class="terminal__line">
+                                    <span class="terminal__prompt">aman@sg:~$</span>
+                                    <span class="terminal__command">cat README.txt</span>
+                                </div>
+                                <div class="terminal__output">Hi — pull up a chair.
+Currently studying Applied AI at NTU Singapore,
+after 4.5 yrs shipping systems at WEHI (Melbourne)
+and auditing LLM code reasoning at Mercor.
+
+Type 'help' or tap a prompt below to poke around.</div>
+                            </div>
+
+                            <div class="terminal__quick-cmds" aria-label="Quick terminal commands">
+                                <button type="button" class="cmd-chip" data-cmd="journey">journey</button>
+                                <button type="button" class="cmd-chip" data-cmd="langs">langs</button>
+                                <button type="button" class="cmd-chip" data-cmd="profilarr">profilarr</button>
+                                <button type="button" class="cmd-chip" data-cmd="events">events</button>
+                                <button type="button" class="cmd-chip" data-cmd="note">note</button>
+                                <button type="button" class="cmd-chip" data-cmd="clear">clear</button>
+                            </div>
+
+                            <form id="terminalForm" class="terminal__input-row">
+                                <label for="terminalInput" class="sr-only">Terminal command input</label>
+                                <span class="terminal__prompt" aria-hidden="true">aman@sg:~$</span>
+                                <input type="text" id="terminalInput" class="terminal__input" placeholder="try 'help', 'journey', or 'sudo hire'..." autocomplete="off" spellcheck="false">
+                            </form>
                         </div>
-                        <ul class="timeline__bullets">
-                            <li class="timeline__bullet">Performed rigorous code logic verification and LLM output reviews for generated feature implementations and complex bugfixes in <strong>C#, Go, and Python</strong> to produce production-grade AI training datasets.</li>
-                            <li class="timeline__bullet">Maintained exceptional accuracy and high output velocity across annotation pipelines, securing an <strong>80% first-pass acceptance rate</strong>.</li>
-                        </ul>
-                        <div class="timeline__tech">
-                            <span class="tech-pill">Python</span>
-                            <span class="tech-pill">C#</span>
-                            <span class="tech-pill">Go</span>
-                            <span class="tech-pill">LLM Reasoning</span>
-                            <span class="tech-pill">Code Verification</span>
-                        </div>
+
+                        <p class="margin-note hero__card-note" data-note>
+                            <svg class="hand-arrow hand-arrow--up" viewBox="0 0 36 32" fill="none" aria-hidden="true"><path d="M6 28 C18 24, 24 14, 26 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M20 8 L26 2.5 L31 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            psst — there's a couple of small easter eggs inside
+                        </p>
                     </div>
                 </div>
 
-                <!-- WEHI -->
-                <div class="timeline__item reveal">
-                    <div class="timeline__dot"></div>
-                    <div class="glass-card timeline__card">
-                        <div class="timeline__header">
-                            <div>
-                                <h3 class="timeline__role">Software Engineer</h3>
-                                <div class="timeline__company">
-                                    Walter and Eliza Hall Institute of Medical Research (WEHI) <span>· Melbourne, AU</span>
-                                </div>
+                <!-- Ruled Editorial Table of Contents -->
+                <nav class="toc-strip reveal" aria-label="Section index">
+                    <a href="#about" class="toc-item"><span class="toc-num">01</span><span class="toc-label">The Human Behind the Stack</span></a>
+                    <a href="#experience" class="toc-item"><span class="toc-num">02</span><span class="toc-label">Work Ledger</span></a>
+                    <a href="#cases" class="toc-item"><span class="toc-num">03</span><span class="toc-label">Interactive Case Studies</span></a>
+                    <a href="#skills" class="toc-item"><span class="toc-num">04</span><span class="toc-label">Toolbox Index</span></a>
+                    <a href="#community" class="toc-item"><span class="toc-num">05</span><span class="toc-label">Education &amp; Off the Clock</span></a>
+                    <a href="#contact" class="toc-item"><span class="toc-num">06</span><span class="toc-label">Correspondence</span></a>
+                </nav>
+            </div>
+        </section>
+
+        <!-- ================= IMPACT LEDGER ================= -->
+        <section class="ledger-section" aria-label="Key career metrics">
+            <div class="container">
+                <div class="ledger reveal">
+                    <div class="ledger__cell">
+                        <div class="ledger__num"><span class="counter" data-target="5">0</span><span class="ledger__unit">+ yrs</span></div>
+                        <div class="ledger__label">Enterprise software engineering</div>
+                        <div class="margin-note ledger__note" data-note>from grad to owning prod</div>
+                    </div>
+                    <div class="ledger__cell">
+                        <div class="ledger__num"><span class="counter" data-target="80">0</span><span class="ledger__unit">%</span></div>
+                        <div class="ledger__label">First-pass AI audit acceptance</div>
+                        <div class="margin-note ledger__note" data-note>Mercor · C#, Go &amp; Python</div>
+                    </div>
+                    <div class="ledger__cell">
+                        <div class="ledger__num"><span class="counter" data-target="12">0</span><span class="ledger__unit">+ hrs</span></div>
+                        <div class="ledger__label">Manual audit work cut weekly</div>
+                        <div class="margin-note ledger__note" data-note>retired legacy paper trails</div>
+                    </div>
+                    <div class="ledger__cell">
+                        <div class="ledger__num"><span class="counter" data-target="10">0</span><span class="ledger__unit">%</span></div>
+                        <div class="ledger__label">Azure cloud overhead reduced</div>
+                        <div class="margin-note ledger__note" data-note>deficit-recovery migration</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 01. ABOUT ================= -->
+        <section class="section" id="about">
+            <div class="container">
+                <div class="section__head reveal">
+                    <span class="section__number">§ 01</span>
+                    <div class="section__title-group">
+                        <h2 class="section__title">About the <em>Engineer</em></h2>
+                        <span class="section__rule" aria-hidden="true"></span>
+                    </div>
+                    <span class="margin-note section__margin-note" data-note>the short version, minus the buzzwords</span>
+                </div>
+
+                <div class="about__grid">
+                    <article class="about__essay reveal">
+                        <p class="dropcap">
+                            I like software that behaves well on a boring Tuesday morning. Over the past <strong>five years</strong>, I have built and maintained systems where data integrity and real people's time genuinely matter — starting as a graduate developer at the <strong>Walter and Eliza Hall Institute of Medical Research (WEHI)</strong> in Melbourne and growing into core engineering ownership.
+                        </p>
+                        <p>
+                            More recently, I stepped into the seam between classic software engineering and modern AI: auditing LLM-generated code reasoning in <strong>C#, Go, and Python at Mercor</strong>, and heading back to lecture halls for a <strong>Master of Computing in Applied AI at NTU Singapore</strong>.
+                        </p>
+                        <p>
+                            My instinct is pragmatic rather than flashy. I reach for the simplest architecture that holds up under pressure, document the trade-offs in plain English, and care a lot about making the next engineer's onboarding week noticeably calmer than mine was.
+                        </p>
+
+                        <!-- Annotated Margin Pull-Quote -->
+                        <aside class="inline-pullnote" data-note>
+                            <span class="inline-pullnote__tag">Margin note</span>
+                            <p class="inline-pullnote__hand">
+                                "Good engineering feels a lot like running floor ops at a packed convention: stay calm, keep the queues moving, and fix the bottleneck before people notice there was one."
+                            </p>
+                        </aside>
+
+                        <div class="method-strip">
+                            <span class="method-strip__label">How I work</span>
+                            <div class="method-strip__tags">
+                                <span class="ink-tag">Technical Leadership</span>
+                                <span class="ink-tag">Stakeholder Management</span>
+                                <span class="ink-tag">Agile / Scrum</span>
+                                <span class="ink-tag">Shape Up</span>
                             </div>
+                        </div>
+                    </article>
+
+                    <!-- Route / Journey Passport Card -->
+                    <aside class="route-card reveal" aria-label="Career geography and milestones">
+                        <div class="route-card__header">
+                            <span class="mono-meta">TRANSIT LOG</span>
+                            <span class="route-stamp">3 CHAPTERS</span>
+                        </div>
+
+                        <!-- Hand-drawn SVG Flight Arc -->
+                        <svg class="route-map" viewBox="0 0 360 120" fill="none" role="img" aria-label="Illustrated route connecting Assam, Melbourne, and Singapore">
+                            <!-- faint latitude dashes -->
+                            <line x1="16" y1="30" x2="344" y2="30" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="3 6"/>
+                            <line x1="16" y1="68" x2="344" y2="68" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="3 6"/>
+                            <line x1="16" y1="100" x2="344" y2="100" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="3 6"/>
+                            <!-- curved route arcs -->
+                            <path d="M52 54 Q 126 14, 198 88" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round"/>
+                            <path d="M198 88 Q 254 22, 306 54" stroke="var(--sage)" stroke-width="2" stroke-linecap="round"/>
+                            <!-- nodes -->
+                            <circle cx="52" cy="54" r="5" fill="var(--bg-card)" stroke="var(--accent)" stroke-width="2.5"/>
+                            <circle cx="198" cy="88" r="5.5" fill="var(--bg-card)" stroke="var(--amber)" stroke-width="2.5"/>
+                            <circle cx="306" cy="54" r="6" fill="var(--sage)" stroke="var(--bg-card)" stroke-width="2"/>
+                            <!-- subtle pulse ring on SG -->
+                            <circle cx="306" cy="54" r="11" stroke="var(--sage)" stroke-opacity="0.45" stroke-width="1.5"/>
+                            <!-- labels -->
+                            <text x="52" y="76" text-anchor="middle" class="map-label">ASSAM</text>
+                            <text x="198" y="109" text-anchor="middle" class="map-label">MELBOURNE</text>
+                            <text x="306" y="34" text-anchor="middle" class="map-label map-label--active">SINGAPORE</text>
+                        </svg>
+
+                        <ol class="route-list">
+                            <li class="route-list__item">
+                                <span class="route-dot route-dot--accent"></span>
+                                <div>
+                                    <div class="route-city">Assam, India <span class="route-years">roots</span></div>
+                                    <div class="route-desc">First languages: Assamese (native), English (native), Hindi (advanced).</div>
+                                </div>
+                            </li>
+                            <li class="route-list__item">
+                                <span class="route-dot route-dot--amber"></span>
+                                <div>
+                                    <div class="route-city">Melbourne, Australia <span class="route-years">2018 – 2025</span></div>
+                                    <div class="route-desc">B.Sc. First Class Honours at UniMelb; 4.5 yrs growing from Grad to SE at WEHI.</div>
+                                </div>
+                            </li>
+                            <li class="route-list__item">
+                                <span class="route-dot route-dot--sage"></span>
+                                <div>
+                                    <div class="route-city">Singapore <span class="route-years">2026 – present</span></div>
+                                    <div class="route-desc">M.Comp (Applied AI) at NTU + US-remote AI code auditing at Mercor.</div>
+                                </div>
+                            </li>
+                        </ol>
+
+                        <div class="route-card__foot">
+                            <span class="mono-meta">NOW</span>
+                            <span>Building depth in Deep Learning, LLMs &amp; AI Systems</span>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 02. EXPERIENCE ================= -->
+        <section class="section section--tinted" id="experience">
+            <div class="container">
+                <div class="section__head reveal">
+                    <span class="section__number">§ 02</span>
+                    <div class="section__title-group">
+                        <h2 class="section__title">Work <em>Ledger</em></h2>
+                        <span class="section__rule" aria-hidden="true"></span>
+                    </div>
+                    <span class="margin-note section__margin-note" data-note>two very different worlds, one obsession with correctness</span>
+                </div>
+
+                <div class="timeline">
+                    <!-- Entry 1: Mercor -->
+                    <article class="timeline__item reveal">
+                        <div class="timeline__gutter">
+                            <span class="timeline__date">Feb – May 2026</span>
+                            <span class="timeline__loc">US Remote · Contract</span>
+                            <div class="margin-note timeline__note" data-note>
+                                catching subtle logic slips before models learn them
+                            </div>
+                        </div>
+                        <div class="timeline__marker" aria-hidden="true"></div>
+                        <div class="notebook-card timeline__card">
+                            <header class="timeline__header">
+                                <div>
+                                    <h3 class="timeline__role">AI Code Reasoning Auditor</h3>
+                                    <div class="timeline__company">Mercor</div>
+                                </div>
+                                <span class="entry-stamp entry-stamp--sage">80% first-pass</span>
+                            </header>
+
+                            <ul class="editorial-list">
+                                <li>Performed rigorous code logic verification and LLM output reviews for generated feature implementations and complex bugfixes in <strong>C#, Go, and Python</strong> to produce production-grade AI training datasets.</li>
+                                <li>Maintained high accuracy and throughput across annotation pipelines, securing an <strong>80% first-pass acceptance rate</strong>.</li>
+                            </ul>
+
+                            <div class="tag-row">
+                                <span class="ink-tag">Python</span>
+                                <span class="ink-tag">C#</span>
+                                <span class="ink-tag">Go</span>
+                                <span class="ink-tag">LLM Reasoning</span>
+                                <span class="ink-tag">Code Verification</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Entry 2: WEHI -->
+                    <article class="timeline__item reveal">
+                        <div class="timeline__gutter">
                             <span class="timeline__date">Feb 2021 – Sep 2025</span>
-                        </div>
-
-                        <!-- Promotion Ladder -->
-                        <div class="career-ladder">
-                            <div class="ladder-step">
-                                <span class="ladder-title">Software Engineer</span>
-                                <span class="ladder-period">Jan 2023 – Sep 2025</span>
-                            </div>
-                            <div class="ladder-step">
-                                <span class="ladder-title">Software Developer</span>
-                                <span class="ladder-period">Feb 2022 – Dec 2022</span>
-                            </div>
-                            <div class="ladder-step">
-                                <span class="ladder-title">Graduate Software Developer</span>
-                                <span class="ladder-period">Feb 2021 – Jan 2022</span>
+                            <span class="timeline__loc">Melbourne, AU · Full-time</span>
+                            <div class="margin-note timeline__note" data-note>
+                                3 titles in 4.5 years. retired a lot of clipboards.
                             </div>
                         </div>
+                        <div class="timeline__marker timeline__marker--hollow" aria-hidden="true"></div>
+                        <div class="notebook-card timeline__card">
+                            <header class="timeline__header">
+                                <div>
+                                    <h3 class="timeline__role">Software Engineer</h3>
+                                    <div class="timeline__company">Walter and Eliza Hall Institute of Medical Research (WEHI)</div>
+                                </div>
+                                <span class="entry-stamp">4.5 yrs</span>
+                            </header>
 
-                        <ul class="timeline__bullets">
-                            <li class="timeline__bullet">Led end-to-end development for an enterprise inventory and manufacturing platform using <strong>.NET Razor Pages & Entity Framework Core</strong>, eliminating paper workflows to save <strong>12+ manual labor and audit hours weekly</strong>.</li>
-                            <li class="timeline__bullet">Architected migration of legacy monolithic applications to containerized self-hosted infrastructure, slashing <strong>Azure cloud overhead by 10%</strong> during an institute deficit recovery initiative.</li>
-                            <li class="timeline__bullet">Accelerated junior developer onboarding through standardized code review guidelines and integrated <strong>JetBrains AI / GitHub Copilot</strong> into engineering workflows to boost velocity.</li>
-                            <li class="timeline__bullet">Shipped major backend upgrades for internal grant tracking platforms and engineered executive <strong>Power BI / DAX dashboards</strong> for strategic reporting.</li>
-                        </ul>
+                            <!-- Visual Progression Ladder -->
+                            <div class="progression-ladder" aria-label="WEHI promotion timeline">
+                                <div class="ladder-node">
+                                    <span class="ladder-node__title">Graduate Software Developer</span>
+                                    <span class="ladder-node__date">Feb 2021 – Jan 2022</span>
+                                </div>
+                                <span class="ladder-arrow" aria-hidden="true">→</span>
+                                <div class="ladder-node">
+                                    <span class="ladder-node__title">Software Developer</span>
+                                    <span class="ladder-node__date">Feb 2022 – Dec 2022</span>
+                                </div>
+                                <span class="ladder-arrow" aria-hidden="true">→</span>
+                                <div class="ladder-node ladder-node--current">
+                                    <span class="ladder-node__title">Software Engineer</span>
+                                    <span class="ladder-node__date">Jan 2023 – Sep 2025</span>
+                                </div>
+                            </div>
 
-                        <div class="timeline__tech">
-                            <span class="tech-pill">.NET Core</span>
-                            <span class="tech-pill">C#</span>
-                            <span class="tech-pill">EF Core</span>
-                            <span class="tech-pill">Docker</span>
-                            <span class="tech-pill">Azure</span>
-                            <span class="tech-pill">SQL Server</span>
-                            <span class="tech-pill">Power BI / DAX</span>
-                            <span class="tech-pill">CI/CD</span>
+                            <ul class="editorial-list">
+                                <li>Led end-to-end development for an enterprise inventory and manufacturing system using <strong>.NET Razor Pages &amp; Entity Framework Core</strong>, replacing legacy paper workflows to save <strong>12+ manual labor and audit hours weekly</strong>.</li>
+                                <li>Migrated legacy applications to a containerized, self-hosted architecture, cutting <strong>Azure cloud overhead by 10%</strong> during an institute deficit-recovery initiative.</li>
+                                <li>Accelerated junior developer onboarding through standardized review guidelines and integrated <strong>JetBrains AI / GitHub Copilot</strong> into engineering workflows to lift team velocity.</li>
+                                <li>Shipped major backend and UI upgrades for internal financial grant tracking tools and engineered executive <strong>Power BI / DAX dashboards</strong> for strategic reporting.</li>
+                            </ul>
+
+                            <div class="tag-row">
+                                <span class="ink-tag">.NET Core</span>
+                                <span class="ink-tag">C#</span>
+                                <span class="ink-tag">Razor Pages</span>
+                                <span class="ink-tag">EF Core</span>
+                                <span class="ink-tag">Docker</span>
+                                <span class="ink-tag">Azure</span>
+                                <span class="ink-tag">SQL Server</span>
+                                <span class="ink-tag">Power BI / DAX</span>
+                                <span class="ink-tag">CI/CD</span>
+                            </div>
                         </div>
-                    </div>
+                    </article>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- ================= SELECTED WORK ================= -->
-    <section class="section" id="work">
-        <div class="container">
-            <div class="section__head reveal">
-                <span class="section__number">03.</span>
-                <h2 class="section__title">Featured Project</h2>
-                <div class="section__line"></div>
-            </div>
-
-            <div class="project-featured glass-card reveal">
-                <!-- Project Details -->
-                <div class="project__details">
-                    <span class="project__meta">Personal Infrastructure Project · 2025</span>
-                    <h3 class="project__title">Profilarr Automation</h3>
-                    <p class="project__desc">
-                        A nightly media-automation synchronization pipeline that consolidates quality profile configurations from multiple open-source repositories for self-hosted media stacks.
-                    </p>
-                    <p class="project__desc">
-                        Automated sync via <strong>Python & GitHub Actions</strong> with <strong>RegEx-based conflict resolution</strong> to guarantee a unified media metadata schema without breaking upstream changes.
-                    </p>
-                    <div class="timeline__tech" style="border:none; padding:0;">
-                        <span class="tech-pill">Python</span>
-                        <span class="tech-pill">GitHub Actions</span>
-                        <span class="tech-pill">YAML</span>
-                        <span class="tech-pill">RegEx Parsing</span>
-                        <span class="tech-pill">CI/CD Pipeline</span>
+        <!-- ================= 03. INTERACTIVE CASE STUDIES & DECISION TREES ================= -->
+        <section class="section" id="cases">
+            <div class="container">
+                <div class="section__head reveal">
+                    <span class="section__number">§ 03</span>
+                    <div class="section__title-group">
+                        <h2 class="section__title">Interactive <em>Case Studies</em></h2>
+                        <span class="section__rule" aria-hidden="true"></span>
                     </div>
-                    <div style="margin-top: 1rem;">
-                        <a href="https://github.com/atomic-semicolon" target="_blank" rel="noopener" class="btn btn--glass btn--sm">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                            Repository Link
+                    <span class="margin-note section__margin-note" data-note>click the nodes — every branch has a reason</span>
+                </div>
+
+                <!-- CASE STUDY SWITCHER TABS -->
+                <div class="case-switcher reveal" role="tablist" aria-label="Select interactive case study">
+                    <button type="button" class="case-tab active" role="tab" aria-selected="true" aria-controls="case-profilarr" id="tab-profilarr" data-case="profilarr">
+                        <span class="case-tab__index">01</span>
+                        <span class="case-tab__text">
+                            <strong>Profilarr Automation</strong>
+                            <span>Pipeline &amp; RegEx conflict tree</span>
+                        </span>
+                    </button>
+                    <button type="button" class="case-tab" role="tab" aria-selected="false" aria-controls="case-wehi-inventory" id="tab-wehi-inventory" data-case="wehi-inventory">
+                        <span class="case-tab__index">02</span>
+                        <span class="case-tab__text">
+                            <strong>WEHI Paper → .NET</strong>
+                            <span>Before/after &amp; stack decision tree</span>
+                        </span>
+                    </button>
+                    <button type="button" class="case-tab" role="tab" aria-selected="false" aria-controls="case-wehi-cloud" id="tab-wehi-cloud" data-case="wehi-cloud">
+                        <span class="case-tab__index">03</span>
+                        <span class="case-tab__text">
+                            <strong>WEHI Cloud Recovery</strong>
+                            <span>Container migration decision path</span>
+                        </span>
+                    </button>
+                </div>
+
+                <!-- PANEL 1: PROFILARR INTERACTIVE PIPELINE & CONFLICT SIMULATOR -->
+                <div class="case-board active reveal" id="case-profilarr" role="tabpanel" aria-labelledby="tab-profilarr">
+                    <div class="case-board__head">
+                        <div>
+                            <span class="mono-meta">PERSONAL INFRASTRUCTURE · 2025</span>
+                            <h3 class="case-board__title">Profilarr Automation</h3>
+                            <p class="case-board__desc">
+                                A nightly synchronization pipeline that merges quality-profile configurations from multiple open-source repositories into a single self-hosted media metadata schema — using Python, GitHub Actions, and RegEx-based conflict resolution.
+                            </p>
+                        </div>
+                        <a href="https://github.com/atomic-semicolon" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">
+                            GitHub profile ↗
                         </a>
                     </div>
-                </div>
 
-                <!-- Interactive Architecture Diagram Widget -->
-                <div class="visualizer">
-                    <div class="visualizer__title">
-                        <span>ARCHITECTURE FLOW</span>
-                        <span class="badge badge--emerald" style="font-size:0.7rem;">Interactive</span>
-                    </div>
-                    <div class="visualizer__flow">
-                        <div class="flow-node active" onclick="showNodeInfo(1)">
-                            <div class="node-left">
-                                <span class="node-icon">📦</span>
-                                <span class="node-label">1. Upstream Open-Source Repos</span>
-                            </div>
-                            <span class="tech-pill">YAML</span>
-                        </div>
-                        <div class="flow-arrow">↓ Nightly Cron Trigger</div>
-                        <div class="flow-node" onclick="showNodeInfo(2)">
-                            <div class="node-left">
-                                <span class="node-icon">⚙️</span>
-                                <span class="node-label">2. Python Engine & RegEx Parser</span>
-                            </div>
-                            <span class="tech-pill">Actions</span>
-                        </div>
-                        <div class="flow-arrow">↓ Schema Normalization & Conflict Check</div>
-                        <div class="flow-node" onclick="showNodeInfo(3)">
-                            <div class="node-left">
-                                <span class="node-icon">🚀</span>
-                                <span class="node-label">3. Unified Media Profile Config</span>
-                            </div>
-                            <span class="tech-pill">Deploy</span>
+                    <!-- Scenario Selector (branches the diagram visually!) -->
+                    <div class="scenario-bar">
+                        <span class="scenario-bar__label">Simulate a nightly run:</span>
+                        <div class="scenario-chips" role="group" aria-label="Profilarr scenario">
+                            <button type="button" class="scenario-chip active" data-prof-scenario="clean">Clean upstream merge</button>
+                            <button type="button" class="scenario-chip" data-prof-scenario="duplicate">Duplicate pattern collision</button>
+                            <button type="button" class="scenario-chip" data-prof-scenario="drift">Schema drift / rename</button>
                         </div>
                     </div>
-                    <div class="visualizer__explain" id="nodeExplanation">
-                        Click on any node step above to inspect the pipeline logic and data flow.
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- ================= SKILLS MATRIX ================= -->
-    <section class="section" id="skills">
-        <div class="container">
-            <div class="section__head reveal">
-                <span class="section__number">04.</span>
-                <h2 class="section__title">Skills & Technologies</h2>
-                <div class="section__line"></div>
-            </div>
+                    <div class="diagram-layout">
+                        <!-- Interactive Branching Decision Tree -->
+                        <div class="tree-canvas" id="profilarrTree" aria-label="Profilarr architecture and decision tree">
+                            <div class="tree-stage">
+                                <button type="button" class="tree-node is-selected" data-prof-node="sources">
+                                    <span class="tree-node__step">01</span>
+                                    <span class="tree-node__body">
+                                        <span class="tree-node__title">Upstream YAML Repos</span>
+                                        <span class="tree-node__sub">Multiple open-source sources polled nightly</span>
+                                    </span>
+                                    <span class="tree-node__badge">cron</span>
+                                </button>
+                            </div>
 
-            <!-- Category Filter Tabs & Search Bar -->
-            <div class="skills-control reveal">
-                <div class="skills-tabs" id="skillTabs">
-                    <button class="tab-btn active" data-cat="all">All</button>
-                    <button class="tab-btn" data-cat="languages">Languages</button>
-                    <button class="tab-btn" data-cat="frameworks">Frameworks</button>
-                    <button class="tab-btn" data-cat="cloud">Cloud & DevOps</button>
-                    <button class="tab-btn" data-cat="databases">Databases</button>
-                </div>
+                            <div class="tree-connector" aria-hidden="true"><span>diff check</span></div>
 
-                <div class="search-box">
-                    <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                    <input type="text" id="skillSearch" placeholder="Search skills (e.g. Python, Docker)..." oninput="filterSkills()">
-                </div>
-            </div>
+                            <div class="tree-stage">
+                                <button type="button" class="tree-node" data-prof-node="engine">
+                                    <span class="tree-node__step">02</span>
+                                    <span class="tree-node__body">
+                                        <span class="tree-node__title">Python Sync &amp; RegEx Parser</span>
+                                        <span class="tree-node__sub">GitHub Actions runner inspects profile diffs</span>
+                                    </span>
+                                    <span class="tree-node__badge">python</span>
+                                </button>
+                            </div>
 
-            <!-- Dynamic Skill Cards Grid -->
-            <div class="skills-grid" id="skillsGrid">
-                <!-- Skill cards populated via JS for instant filtering -->
-            </div>
-        </div>
-    </section>
+                            <div class="tree-fork-label" aria-hidden="true">Decision: conflict detected?</div>
 
-    <!-- ================= EDUCATION & VOLUNTEERING ================= -->
-    <section class="section" id="education">
-        <div class="container">
-            <div class="section__head reveal">
-                <span class="section__number">05.</span>
-                <h2 class="section__title">Education & Community</h2>
-                <div class="section__line"></div>
-            </div>
+                            <div class="tree-branch-grid">
+                                <button type="button" class="tree-node tree-node--branch" data-prof-node="cleanBranch" id="profBranchClean">
+                                    <span class="tree-node__step">03A</span>
+                                    <span class="tree-node__body">
+                                        <span class="tree-node__title">No Conflict → Direct Merge</span>
+                                        <span class="tree-node__sub">Schema matches; pass straight through</span>
+                                    </span>
+                                </button>
+                                <button type="button" class="tree-node tree-node--branch" data-prof-node="regexBranch" id="profBranchRegex">
+                                    <span class="tree-node__step">03B</span>
+                                    <span class="tree-node__body">
+                                        <span class="tree-node__title">Conflict → RegEx Resolver</span>
+                                        <span class="tree-node__sub">Reconcile collisions &amp; keep schema intact</span>
+                                    </span>
+                                </button>
+                            </div>
 
-            <div class="edu-grid">
-                <div class="glass-card reveal">
-                    <div class="edu-card__degree">Master of Computing (Applied AI)</div>
-                    <div class="edu-card__school">Nanyang Technological University (NTU), Singapore</div>
-                    <div class="edu-card__year">2026 – 2027 (Ongoing)</div>
-                    <p style="font-size:0.925rem;">Advanced studies in Deep Learning, Computer Vision, LLM Architectures, and AI Systems.</p>
-                </div>
+                            <div class="tree-connector" aria-hidden="true"><span>unified metadata</span></div>
 
-                <div class="glass-card reveal" style="transition-delay:0.1s;">
-                    <div class="edu-card__degree">B.Sc. in Computing & Software Systems</div>
-                    <div class="edu-card__school">University of Melbourne, Australia</div>
-                    <div class="edu-card__year">2018 – 2020 · First Class Honours</div>
-                    <p style="font-size:0.925rem;">Specialized in Algorithms, Distributed Infrastructure, Software Engineering, and Database Systems.</p>
-                </div>
-            </div>
+                            <div class="tree-stage">
+                                <button type="button" class="tree-node" data-prof-node="deploy">
+                                    <span class="tree-node__step">04</span>
+                                    <span class="tree-node__body">
+                                        <span class="tree-node__title">Unified Profile Output</span>
+                                        <span class="tree-node__sub">Consistent config ready for self-hosted stack</span>
+                                    </span>
+                                    <span class="tree-node__badge">yaml</span>
+                                </button>
+                            </div>
+                        </div>
 
-            <!-- Volunteering Card -->
-            <div class="volunteering-card reveal">
-                <h3 style="font-size:1.3rem; margin-bottom:0.5rem;">Event Operations & Live Incident Response</h3>
-                <p style="color:var(--text-secondary); font-size:0.95rem;">
-                    Active community operational staff managing crowd flow, schedule continuity, and high-density venue safety protocols across premier conventions:
-                </p>
-                <div class="volunteering-events">
-                    <span class="badge">TEDxNTU</span>
-                    <span class="badge">PAX AUS</span>
-                    <span class="badge">TGX</span>
-                    <span class="badge">Oz Comic-Con</span>
-                </div>
-                <p style="color:var(--text-muted); font-size:0.875rem;">
-                    🗣️ Spoken Languages: <strong>English</strong> (Native), <strong>Assamese</strong> (Native), <strong>Hindi</strong> (Advanced), <strong>Korean</strong> (Conversational).
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- ================= CONTACT ================= -->
-    <section class="section" id="contact">
-        <div class="container">
-            <div class="contact-box reveal">
-                <h2 class="contact-box__title">Let's Build Something Exceptional</h2>
-                <p class="contact-box__subtitle">
-                    I am open to credit-bearing internships, software engineering, and AI roles. Whether you have a project in mind or want to talk tech, drop me a message!
-                </p>
-
-                <div class="contact-methods">
-                    <div class="contact-pill" onclick="copyToClipboard('amanbhuyan20@gmail.com', 'Email address copied!')">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                        amanbhuyan20@gmail.com
-                    </div>
-                    <div class="contact-pill" onclick="copyToClipboard('+6589988314', 'Phone number copied!')">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                        +65 8998 8314
+                        <!-- Inspector Pane -->
+                        <div class="inspector" id="profInspector">
+                            <div class="inspector__top">
+                                <span class="mono-meta" id="profInspectorStep">NODE 01 · INGESTION</span>
+                                <span class="inspector__tag" id="profInspectorTag">Clean run</span>
+                            </div>
+                            <h4 class="inspector__title" id="profInspectorTitle">Upstream YAML Repos</h4>
+                            <p class="inspector__text" id="profInspectorText">
+                                Quality profiles live across separate community repositories that update on their own schedules. Instead of manually copying changes every weekend, a nightly GitHub Actions workflow polls each upstream source.
+                            </p>
+                            <div class="inspector__code-wrap">
+                                <div class="inspector__code-label">Illustrative YAML / workflow view</div>
+                                <pre class="inspector__code"><code id="profInspectorCode">on:
+  schedule:
+    - cron: "0 2 * * *"  # nightly sync
+jobs:
+  sync-profiles:
+    runs-on: ubuntu-latest
+    steps:
+      - run: python sync.py --verify-schema</code></pre>
+                            </div>
+                            <div class="margin-note inspector__note" data-note id="profInspectorNote">
+                                "built because I got tired of waking up to broken quality profiles after an upstream edit."
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;">
-                    <a href="mailto:amanbhuyan20@gmail.com" class="btn btn--primary">
-                        Send Email Direct
-                    </a>
-                    <a href="Aman Bhuyan Resume.pdf" download class="btn btn--glass">
-                        Download PDF Resume
-                    </a>
+                <!-- PANEL 2: WEHI INVENTORY (PAPER -> .NET) -->
+                <div class="case-board" id="case-wehi-inventory" role="tabpanel" aria-labelledby="tab-wehi-inventory" hidden>
+                    <div class="case-board__head">
+                        <div>
+                            <span class="mono-meta">WEHI · ENTERPRISE IMPACT STORY</span>
+                            <h3 class="case-board__title">Retiring Paper Workflows with .NET</h3>
+                            <p class="case-board__desc">
+                                An enterprise inventory and manufacturing system built end-to-end on .NET Razor Pages, Entity Framework Core, and SQL Server — eliminating manual paper trails to save <strong>12+ labor and audit hours every week</strong>.
+                            </p>
+                        </div>
+                        <span class="entry-stamp entry-stamp--sage">12+ hrs/wk saved</span>
+                    </div>
+
+                    <!-- Before / After / Decisions View -->
+                    <div class="scenario-bar">
+                        <span class="scenario-bar__label">Compare state:</span>
+                        <div class="scenario-chips" role="group" aria-label="Inventory state comparison">
+                            <button type="button" class="scenario-chip active" data-inv-mode="before">Before: Paper trail</button>
+                            <button type="button" class="scenario-chip" data-inv-mode="after">After: .NET + EF Core</button>
+                            <button type="button" class="scenario-chip" data-inv-mode="decision">Why Razor Pages?</button>
+                        </div>
+                    </div>
+
+                    <div class="diagram-layout">
+                        <div class="compare-board" id="invCompareBoard">
+                            <div class="compare-step is-highlighted" data-inv-step="capture">
+                                <span class="compare-step__index">01</span>
+                                <div>
+                                    <div class="compare-step__title" id="invStep1Title">Handwritten manufacturing sheets</div>
+                                    <div class="compare-step__sub" id="invStep1Sub">Physical logs passed between stations with risk of missing entries.</div>
+                                </div>
+                            </div>
+                            <div class="tree-connector" aria-hidden="true"><span id="invArrow1">manual handoff</span></div>
+                            <div class="compare-step" data-inv-step="store">
+                                <span class="compare-step__index">02</span>
+                                <div>
+                                    <div class="compare-step__title" id="invStep2Title">Disconnected records &amp; re-entry</div>
+                                    <div class="compare-step__sub" id="invStep2Sub">Staff transcribed numbers later, duplicating effort across teams.</div>
+                                </div>
+                            </div>
+                            <div class="tree-connector" aria-hidden="true"><span id="invArrow2">slow reconciliation</span></div>
+                            <div class="compare-step" data-inv-step="audit">
+                                <span class="compare-step__index">03</span>
+                                <div>
+                                    <div class="compare-step__title" id="invStep3Title">Weekly audit crunch</div>
+                                    <div class="compare-step__sub" id="invStep3Sub">12+ hours spent chasing discrepancies and verifying paper history.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="inspector">
+                            <div class="inspector__top">
+                                <span class="mono-meta" id="invMeta">STATE · LEGACY PROCESS</span>
+                                <span class="inspector__tag" id="invTag">Before</span>
+                            </div>
+                            <h4 class="inspector__title" id="invTitle">Paper created invisible friction</h4>
+                            <p class="inspector__text" id="invText">
+                                In a medical research manufacturing environment, traceability is non-negotiable. Legacy paper forms meant data existed in filing trays first and software second — forcing double entry and slow manual audits every single week.
+                            </p>
+                            <div class="tradeoff-list" id="invPoints">
+                                <div class="tradeoff-item"><strong>Bottleneck:</strong> Manual transcription and cross-checking physical sheets</div>
+                                <div class="tradeoff-item"><strong>Risk:</strong> Harder to trace inventory changes reliably at speed</div>
+                                <div class="tradeoff-item"><strong>Human cost:</strong> 12+ hours/week of repetitive audit work</div>
+                            </div>
+                            <div class="margin-note inspector__note" data-note id="invNote">
+                                "the happiest day of that project was watching the stack of clipboards disappear from the bench."
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PANEL 3: WEHI CLOUD DEFICIT RECOVERY DECISION TREE -->
+                <div class="case-board" id="case-wehi-cloud" role="tabpanel" aria-labelledby="tab-wehi-cloud" hidden>
+                    <div class="case-board__head">
+                        <div>
+                            <span class="mono-meta">WEHI · INFRASTRUCTURE DECISION TREE</span>
+                            <h3 class="case-board__title">10% Azure Cost Reduction via Containerization</h3>
+                            <p class="case-board__desc">
+                                During an institute deficit-recovery initiative, I migrated legacy applications off managed cloud overhead onto a containerized, self-hosted architecture — reducing Azure spend by <strong>10%</strong> without sacrificing reliability.
+                            </p>
+                        </div>
+                        <span class="entry-stamp entry-stamp--sage">−10% Azure bill</span>
+                    </div>
+
+                    <div class="diagram-layout">
+                        <div class="tree-canvas" id="cloudTree">
+                            <div class="tree-stage">
+                                <button type="button" class="tree-node is-selected" data-cloud-node="audit">
+                                    <span class="tree-node__step">Q1</span>
+                                    <span class="tree-node__body">
+                                        <span class="tree-node__title">Audit Legacy Monoliths &amp; Spend</span>
+                                        <span class="tree-node__sub">Which workloads carry avoidable Azure overhead?</span>
+                                    </span>
+                                </button>
+                            </div>
+
+                            <div class="tree-fork-label" aria-hidden="true">Decision: keep managed cloud or self-host?</div>
+
+                            <div class="tree-branch-grid">
+                                <button type="button" class="tree-node tree-node--branch is-dimmed" data-cloud-node="stayCloud">
+                                    <span class="tree-node__step">A</span>
+                                    <span class="tree-node__body">
+                                        <span class="tree-node__title">Stay Managed (Rejected)</span>
+                                        <span class="tree-node__sub">Simple ops, recurring spend stays high</span>
+                                    </span>
+                                </button>
+                                <button type="button" class="tree-node tree-node--branch is-active-path" data-cloud-node="containerize">
+                                    <span class="tree-node__step">B</span>
+                                    <span class="tree-node__body">
+                                        <span class="tree-node__title">Docker + Self-Hosted ✓</span>
+                                        <span class="tree-node__sub">Reproducible runtime, lower cloud bill</span>
+                                    </span>
+                                </button>
+                            </div>
+
+                            <div class="tree-connector" aria-hidden="true"><span>standardize deployment</span></div>
+
+                            <div class="tree-stage">
+                                <button type="button" class="tree-node" data-cloud-node="cicd">
+                                    <span class="tree-node__step">Q2</span>
+                                    <span class="tree-node__body">
+                                        <span class="tree-node__title">CI/CD &amp; Safe Cutover</span>
+                                        <span class="tree-node__sub">Repeatability for future team handoffs</span>
+                                    </span>
+                                </button>
+                            </div>
+
+                            <div class="tree-connector" aria-hidden="true"><span>measured outcome</span></div>
+
+                            <div class="tree-stage">
+                                <button type="button" class="tree-node" data-cloud-node="outcome">
+                                    <span class="tree-node__step">✓</span>
+                                    <span class="tree-node__body">
+                                        <span class="tree-node__title">10% Azure Overhead Cut</span>
+                                        <span class="tree-node__sub">Direct contribution to deficit recovery</span>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="inspector">
+                            <div class="inspector__top">
+                                <span class="mono-meta" id="cloudMeta">DECISION NODE · Q1</span>
+                                <span class="inspector__tag" id="cloudTag">Discovery</span>
+                            </div>
+                            <h4 class="inspector__title" id="cloudTitle">Audit Legacy Monoliths &amp; Spend</h4>
+                            <p class="inspector__text" id="cloudText">
+                                Cost-cutting works best when you map real usage first. Rather than turning things off blindly, we inspected legacy applications running on Azure to identify services suited for containerized self-hosting.
+                            </p>
+                            <div class="tradeoff-list" id="cloudPoints">
+                                <div class="tradeoff-item"><strong>Constraint:</strong> Institute-wide deficit recovery initiative</div>
+                                <div class="tradeoff-item"><strong>Goal:</strong> Lower recurring cloud spend without breaking internal tools</div>
+                                <div class="tradeoff-item"><strong>Principle:</strong> Keep rollback paths clear before any cutover</div>
+                            </div>
+                            <div class="margin-note inspector__note" data-note id="cloudNote">
+                                "moving to self-hosted only saves money if the team can actually maintain it cleanly afterward."
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- ================= FOOTER ================= -->
+        <!-- ================= 04. TOOLBOX / SKILLS INDEX ================= -->
+        <section class="section section--tinted" id="skills">
+            <div class="container">
+                <div class="section__head reveal">
+                    <span class="section__number">§ 04</span>
+                    <div class="section__title-group">
+                        <h2 class="section__title">Toolbox <em>Index</em></h2>
+                        <span class="section__rule" aria-hidden="true"></span>
+                    </div>
+                    <span class="margin-note section__margin-note" data-note>what I actually reach for, not a keyword wall</span>
+                </div>
+
+                <div class="skills-control reveal">
+                    <div class="skills-tabs" id="skillTabs" role="tablist" aria-label="Filter skills by category">
+                        <button type="button" class="tab-btn active" data-cat="all">All</button>
+                        <button type="button" class="tab-btn" data-cat="languages">Languages</button>
+                        <button type="button" class="tab-btn" data-cat="frameworks">Frameworks</button>
+                        <button type="button" class="tab-btn" data-cat="cloud">Cloud &amp; AI Tools</button>
+                        <button type="button" class="tab-btn" data-cat="databases">Data &amp; BI</button>
+                        <button type="button" class="tab-btn" data-cat="practice">Practice</button>
+                    </div>
+
+                    <div class="search-box">
+                        <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <label for="skillSearch" class="sr-only">Search toolbox</label>
+                        <input type="text" id="skillSearch" placeholder="Filter e.g. Python, Docker, DAX...">
+                    </div>
+                </div>
+
+                <div class="skills-grid reveal" id="skillsGrid" aria-live="polite">
+                    <!-- Populated via JS -->
+                </div>
+                <p class="skills-empty" id="skillsEmpty" hidden>
+                    Nothing in the notebook matches that search — maybe I'm learning it next semester at NTU.
+                </p>
+            </div>
+        </section>
+
+        <!-- ================= 05. EDUCATION, EVENTS & LANGUAGES ================= -->
+        <section class="section" id="community">
+            <div class="container">
+                <div class="section__head reveal">
+                    <span class="section__number">§ 05</span>
+                    <div class="section__title-group">
+                        <h2 class="section__title">Education &amp; <em>Off the Clock</em></h2>
+                        <span class="section__rule" aria-hidden="true"></span>
+                    </div>
+                    <span class="margin-note section__margin-note" data-note>degrees, lanyards &amp; four languages</span>
+                </div>
+
+                <!-- Education Cards -->
+                <div class="edu-grid">
+                    <article class="notebook-card edu-card reveal">
+                        <div class="edu-card__top">
+                            <span class="mono-meta">2026 – 2027 · ONGOING</span>
+                            <span class="entry-stamp entry-stamp--sage">Postgrad</span>
+                        </div>
+                        <h3 class="edu-card__degree">Master of Computing (Applied AI)</h3>
+                        <div class="edu-card__school">Nanyang Technological University (NTU), Singapore</div>
+                        <p>Advancing technical depth in Deep Learning, Computer Vision, LLM architectures, and applied AI systems.</p>
+                    </article>
+
+                    <article class="notebook-card edu-card reveal">
+                        <div class="edu-card__top">
+                            <span class="mono-meta">2018 – 2020</span>
+                            <span class="entry-stamp">First Class Honours</span>
+                        </div>
+                        <h3 class="edu-card__degree">B.Sc. in Computing &amp; Software Systems</h3>
+                        <div class="edu-card__school">University of Melbourne, Australia</div>
+                        <p>Foundation in algorithms, distributed infrastructure, software engineering, and database systems.</p>
+                    </article>
+                </div>
+
+                <!-- Event Operations Lanyard Strip -->
+                <div class="offclock-panel reveal">
+                    <div class="offclock-panel__head">
+                        <div>
+                            <span class="mono-meta">VOLUNTEERING · 2022 – 2026</span>
+                            <h3 class="offclock-panel__title">Event Operations &amp; Live Incident Response</h3>
+                            <p class="offclock-panel__desc">
+                                Outside the terminal, I work front-facing operations, dispute resolution, crowd flow control, and schedule continuity across major conventions with thousands of attendees.
+                            </p>
+                        </div>
+                        <span class="margin-note offclock-note" data-note>
+                            "weirdly great practice for production incidents."
+                        </span>
+                    </div>
+
+                    <div class="lanyard-grid" aria-label="Convention crew credentials">
+                        <div class="lanyard-stub">
+                            <span class="lanyard-stub__hole" aria-hidden="true"></span>
+                            <span class="lanyard-stub__event">TEDxNTU</span>
+                            <span class="lanyard-stub__role">Singapore · Ops &amp; Support</span>
+                        </div>
+                        <div class="lanyard-stub">
+                            <span class="lanyard-stub__hole" aria-hidden="true"></span>
+                            <span class="lanyard-stub__event">PAX AUS</span>
+                            <span class="lanyard-stub__role">Melbourne · Floor Crew</span>
+                        </div>
+                        <div class="lanyard-stub">
+                            <span class="lanyard-stub__hole" aria-hidden="true"></span>
+                            <span class="lanyard-stub__event">TGX</span>
+                            <span class="lanyard-stub__role">Event Operations</span>
+                        </div>
+                        <div class="lanyard-stub">
+                            <span class="lanyard-stub__hole" aria-hidden="true"></span>
+                            <span class="lanyard-stub__event">Oz Comic-Con</span>
+                            <span class="lanyard-stub__role">Crowd Flow &amp; Support</span>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Spoken Languages Greeting Bar -->
+                    <div class="langs-bar">
+                        <div class="langs-bar__head">
+                            <span class="mono-meta">SPOKEN LANGUAGES</span>
+                            <span class="margin-note langs-bar__greeting" id="langGreeting" data-note>tap a language to say hello ↘</span>
+                        </div>
+                        <div class="langs-chips" role="group" aria-label="Spoken languages">
+                            <button type="button" class="lang-chip active" data-greeting="“Hey! Nice to meet you — thanks for reading my notebook.”">
+                                <strong>English</strong> <span>Native</span>
+                            </button>
+                            <button type="button" class="lang-chip" data-greeting="“নমস্কাৰ! (Nomoskar) — good to have you here.”">
+                                <strong>অসমীয়া · Assamese</strong> <span>Native</span>
+                            </button>
+                            <button type="button" class="lang-chip" data-greeting="“नमस्ते! (Namaste) — always happy to chat tech or life.”">
+                                <strong>हिन्दी · Hindi</strong> <span>Advanced</span>
+                            </button>
+                            <button type="button" class="lang-chip" data-greeting="“안녕하세요! (Annyeonghaseyo) — still practicing!”">
+                                <strong>한국어 · Korean</strong> <span>Conversational</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 06. CORRESPONDENCE / CONTACT ================= -->
+        <section class="section section--tinted" id="contact">
+            <div class="container">
+                <div class="postcard reveal">
+                    <div class="postcard__stamp" aria-hidden="true">
+                        <span>SG</span>
+                        <strong>OPEN</strong>
+                        <small>2026</small>
+                    </div>
+
+                    <div class="postcard__left">
+                        <span class="mono-meta">§ 06 · CORRESPONDENCE</span>
+                        <h2 class="postcard__title">Let's build something <em>thoughtful</em> together.</h2>
+                        <p class="postcard__desc">
+                            I am open to credit-bearing internships, software engineering, and Applied AI roles. Whether you have an interesting problem, a team looking for someone steady, or just want to compare homelab notes — send a line.
+                        </p>
+                        <span class="margin-note postcard__hand" data-note>I genuinely reply to every real email — usually over coffee.</span>
+                    </div>
+
+                    <div class="postcard__right">
+                        <div class="address-lines">
+                            <button type="button" class="address-item" data-copy="amanbhuyan20@gmail.com" data-copy-msg="Email copied to clipboard.">
+                                <span class="address-item__label">Email</span>
+                                <span class="address-item__val">amanbhuyan20@gmail.com</span>
+                                <span class="address-item__hint">copy</span>
+                            </button>
+
+                            <button type="button" class="address-item" data-copy="+6589988314" data-copy-msg="Phone number copied to clipboard.">
+                                <span class="address-item__label">Phone</span>
+                                <span class="address-item__val">+65 8998 8314</span>
+                                <span class="address-item__hint">copy</span>
+                            </button>
+
+                            <a href="https://linkedin.com/in/aman-bhuyan" target="_blank" rel="noopener noreferrer" class="address-item">
+                                <span class="address-item__label">LinkedIn</span>
+                                <span class="address-item__val">in/aman-bhuyan</span>
+                                <span class="address-item__hint">open ↗</span>
+                            </a>
+
+                            <a href="https://github.com/atomic-semicolon" target="_blank" rel="noopener noreferrer" class="address-item">
+                                <span class="address-item__label">GitHub</span>
+                                <span class="address-item__val">@atomic-semicolon</span>
+                                <span class="address-item__hint">open ↗</span>
+                            </a>
+                        </div>
+
+                        <div class="postcard__actions">
+                            <a href="mailto:amanbhuyan20@gmail.com" class="btn btn--primary">Send an email</a>
+                            <a href="Aman Bhuyan Resume.pdf" download class="btn btn--outline">Resume PDF</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= COLOPHON FOOTER ================= -->
     <footer class="footer">
         <div class="container footer__inner">
-            <div class="footer__copy">
-                <span>© <span id="year"></span> Aman Bhuyan. Built with HTML, CSS & JS.</span>
+            <div class="footer__brand">
+                <span class="navbar__wordmark">atomic<span class="navbar__semi">;</span></span>
+                <span class="footer__copy">© <span id="year"></span> Aman Bhuyan · Melbourne roots, Singapore chapter.</span>
             </div>
-            <a href="#hero" class="back-to-top">
-                Back to top ↑
-            </a>
+            <div class="footer__colophon">
+                Set in Fraunces, DM Sans, JetBrains Mono &amp; Caveat · Zero frameworks, zero trackers.
+            </div>
+            <a href="#hero" class="back-to-top">Top ↑</a>
         </div>
     </footer>
 
-    <!-- ================= JAVASCRIPT ================= -->
     <script src="js/script.js"></script>
 </body>
 </html>
